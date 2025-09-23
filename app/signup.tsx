@@ -1,61 +1,82 @@
-import { Link, useRouter } from "expo-router";
-import { createUserWithEmailAndPassword } from "firebase/auth";
-import { useState } from "react";
-import { Alert, StyleSheet, Text, TextInput, TouchableOpacity, View } from "react-native";
-import { auth } from "../firebaseConfig";
+import { Link } from "expo-router";
+import { StyleSheet, Text, TextInput, TouchableOpacity, View } from "react-native";
 
-export default function SignupScreen() {
-  const [email, setEmail] = useState("");
-  const [password, setPassword] = useState("");
-  const router = useRouter();
-
-  const handleSignup = async () => {
-    try {
-      await createUserWithEmailAndPassword(auth, email, password);
-      Alert.alert("Success", "Account created!");
-      router.push("/login"); // redirect to login after signup
-    } catch (error: any) {
-      Alert.alert("Error", error.message);
-    }
-  };
-
+export default function Signup() {
   return (
     <View style={styles.container}>
-      <Text style={styles.title}>Sign Up</Text>
+      <Text style={styles.title}>Create Account</Text>
+      <Text style={styles.subtitle}>Join INFOVOID today</Text>
 
-      <TextInput
-        style={styles.input}
-        placeholder="Email"
-        value={email}
-        onChangeText={setEmail}
-        keyboardType="email-address"
-        autoCapitalize="none"
-      />
-
+      <TextInput style={styles.input} placeholder="Full Name" placeholderTextColor="#aaa" />
+      <TextInput style={styles.input} placeholder="Email" placeholderTextColor="#aaa" />
       <TextInput
         style={styles.input}
         placeholder="Password"
-        value={password}
-        onChangeText={setPassword}
         secureTextEntry
+        placeholderTextColor="#aaa"
+      />
+      <TextInput
+        style={styles.input}
+        placeholder="Confirm Password"
+        secureTextEntry
+        placeholderTextColor="#aaa"
       />
 
-      <TouchableOpacity style={styles.button} onPress={handleSignup}>
+      <TouchableOpacity style={styles.button}>
         <Text style={styles.buttonText}>Sign Up</Text>
       </TouchableOpacity>
 
-      <Link href="/login" style={styles.link}>
-        Already have an account? Log In
+      <Link href="/" style={styles.link}>
+        Already have an account? Login
       </Link>
     </View>
   );
 }
 
 const styles = StyleSheet.create({
-  container: { flex: 1, justifyContent: "center", padding: 20 },
-  title: { fontSize: 24, fontWeight: "bold", marginBottom: 20, textAlign: "center" },
-  input: { borderWidth: 1, borderColor: "#ccc", padding: 12, marginBottom: 15, borderRadius: 8 },
-  button: { backgroundColor: "#28a745", padding: 15, borderRadius: 8, alignItems: "center" },
-  buttonText: { color: "#fff", fontWeight: "bold" },
-  link: { marginTop: 15, textAlign: "center", color: "#007bff" },
+  container: {
+    flex: 1,
+    justifyContent: "center",
+    alignItems: "center",
+    backgroundColor: "#0f172a", // dark navy
+    padding: 20,
+  },
+  title: {
+    fontSize: 28,
+    fontWeight: "bold",
+    color: "#38bdf8", // cyan accent
+    marginBottom: 10,
+  },
+  subtitle: {
+    fontSize: 16,
+    color: "#cbd5e1",
+    marginBottom: 30,
+  },
+  input: {
+    width: "100%",
+    padding: 15,
+    borderWidth: 1,
+    borderColor: "#334155",
+    borderRadius: 10,
+    backgroundColor: "#1e293b",
+    color: "#fff",
+    marginBottom: 15,
+  },
+  button: {
+    width: "100%",
+    backgroundColor: "#38bdf8",
+    padding: 15,
+    borderRadius: 10,
+    alignItems: "center",
+    marginBottom: 20,
+  },
+  buttonText: {
+    color: "#0f172a",
+    fontSize: 16,
+    fontWeight: "bold",
+  },
+  link: {
+    color: "#94a3b8",
+    marginTop: 10,
+  },
 });

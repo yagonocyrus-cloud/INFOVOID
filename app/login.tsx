@@ -1,61 +1,45 @@
-import { Link, useRouter } from "expo-router";
+import { Link, useRouter } from "expo-router"; // 👈 import router
 import { signInWithEmailAndPassword } from "firebase/auth";
 import { useState } from "react";
-import { Alert, StyleSheet, Text, TextInput, TouchableOpacity, View } from "react-native";
+import { Button, Text, TextInput, View } from "react-native";
 import { auth } from "../firebaseConfig";
 
-export default function LoginScreen() {
+export default function Login() {
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
-  const router = useRouter();
+  const [error, setError] = useState("");
+  const router = useRouter(); // 👈 create router instance
 
   const handleLogin = async () => {
     try {
       await signInWithEmailAndPassword(auth, email, password);
-      Alert.alert("Success", "Logged in!");
-      router.push("/home"); // redirect to home page
-    } catch (error: any) {
-      Alert.alert("Error", error.message);
+      // ✅ Redirect to home/dashboard after successful login
+      router.replace("/home"); 
+    } catch (err: any) {
+      setError(err.message);
     }
   };
 
   return (
-    <View style={styles.container}>
-      <Text style={styles.title}>Log In</Text>
-
+    <View style={{ padding: 20 }}>
+      <Text>Login</Text>
       <TextInput
-        style={styles.input}
         placeholder="Email"
         value={email}
         onChangeText={setEmail}
-        keyboardType="email-address"
         autoCapitalize="none"
+        style={{ borderWidth: 1, marginBottom: 10, padding: 8 }}
       />
-
       <TextInput
-        style={styles.input}
         placeholder="Password"
+        secureTextEntry
         value={password}
         onChangeText={setPassword}
-        secureTextEntry
+        style={{ borderWidth: 1, marginBottom: 10, padding: 8 }}
       />
-
-      <TouchableOpacity style={styles.button} onPress={handleLogin}>
-        <Text style={styles.buttonText}>Log In</Text>
-      </TouchableOpacity>
-
-      <Link href="/signup" style={styles.link}>
-        Don’t have an account? sign Up
-      </Link>
+      {error ? <Text style={{ color: "red" }}>{error}</Text> : null}
+      <Button title="Login" onPress={handleLogin} />
+      <Link href="/signup">Go to Signup</Link>
     </View>
   );
 }
-
-const styles = StyleSheet.create({
-  container: { flex: 1, justifyContent: "center", padding: 20 },
-  title: { fontSize: 24, fontWeight: "bold", marginBottom: 20, textAlign: "center" },
-  input: { borderWidth: 1, borderColor: "#ccc", padding: 12, marginBottom: 15, borderRadius: 8 },
-  button: { backgroundColor: "#007bff", padding: 15, borderRadius: 8, alignItems: "center" },
-  buttonText: { color: "#fff", fontWeight: "bold" },
-  link: { marginTop: 15, textAlign: "center", color: "#007bff" },
-});
