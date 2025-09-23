@@ -5,7 +5,7 @@ export default function home() {
   return (
     <View style={styles.container}>
       <Text style={styles.title}>Welcome to INFOVOID</Text>
-      <Text style={styles.subtitle}>Choose an option to continue</Text>
+      <Text style={styles.subtitle}>Choose an option to Continue</Text>
 
       <View style={styles.buttonContainer}>
         <Link href="/login" asChild>
